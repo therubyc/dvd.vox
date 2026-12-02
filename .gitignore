@@ -1,0 +1,10 @@
+/target
+/target-shot
+/dist
+*.zip
+*.wav
+*.mp3
+*.png
+!assets/*.png
+.DS_Store
+Thumbs.db

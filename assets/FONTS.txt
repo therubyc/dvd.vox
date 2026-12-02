@@ -1,0 +1,6 @@
+Fonts bundled with dvd.vox
+
+Inter (assets/Inter-Medium.ttf) - Copyright The Inter Project Authors (https://github.com/rsms/inter)
+JetBrains Mono (assets/JetBrainsMono-Regular.ttf) - Copyright The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
