@@ -106,6 +106,19 @@ pub fn factory() -> Vec<Preset> {
     use CarMode::*;
     vec![
         B::new("ELECTRO VOX").dev(1, Kind::Vocoder, [0.5, 0.0, 0.5, 0.65]).car(Track, Wave::Saw, 20, 5.0, 1.0, 15.0, 0.15, false).done(),
+        // sing into it: your melody, snapped to the key, two octaves down on a
+        // bright saw. The vowels stay yours, the pitch turns into a machine.
+        B::new("DEEP SINGER")
+            .dev(1, Kind::Vocoder, [0.5, 0.0, 0.55, 0.62])
+            .set("mach_1", 0.0)
+            .car(Track, Wave::Saw, 24, 5.0, 1.0, 20.0, 0.08, false)
+            .set("octave", -2.0)
+            .set("key", 8.0)
+            .set("scale", ix(Scale::Minor))
+            .set("glide", 15.0)
+            .set("range", 0.75)
+            .set("gain", 1.6)
+            .done(),
         B::new("ROBOT 83")
             .dev(1, Kind::Vocoder, [0.55, 0.0, 0.3, 0.6])
             .dev(2, Kind::Drive, [0.25, 0.0, 0.6, 0.0])

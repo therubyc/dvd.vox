@@ -230,6 +230,21 @@ fn main() {
         &|_| {},
     );
 
+    // factory preset DEEP SINGER (sung voice -> own melody, snapped, 2 octaves down)
+    add("deep_singer_nomidi", vec![SlotSet { kind: Kind::Vocoder, base: [0.5, 0.0, 0.55, 0.62], mach: 0, ..SlotSet::default() }], &|s| {
+        s.car = CarMode::Track;
+        s.wave = Wave::Saw;
+        s.octave = -2;
+        s.key = 8;
+        s.detune = 0.08;
+        s.glide_ms = 15.0;
+        s.voc.bands = 24;
+        s.voc.q = 5.0;
+        s.voc.att_ms = 1.0;
+        s.voc.rel_ms = 20.0;
+        (s.voc.lo, s.voc.hi) = dvd_vox::voc_range(0.75);
+    });
+
     let steps = {
         let mut s = Steps::default();
         s.sanitize();
