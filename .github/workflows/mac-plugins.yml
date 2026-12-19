@@ -1,0 +1,29 @@
+name: macOS plugins
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          cargo xtask bundle dvd_vox --release --universal
+          cd target/bundled
+          mkdir plugins
+          for bundle in *.vst3 *.clap; do
+            lipo -verify_arch arm64 x86_64 "$bundle"/Contents/MacOS/*
+            codesign --force --sign - "$bundle"
+            mv "$bundle" plugins/
+          done
+          ditto -c -k plugins ../../plugins.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dvd.vox-macOS
+          path: plugins.zip
+          if-no-files-found: error
